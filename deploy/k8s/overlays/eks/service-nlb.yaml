@@ -1,0 +1,16 @@
+# Internet-facing Network Load Balancer created by the EKS cloud controller (no extra controller
+# needed). Traffic arrives through node ports, so pods see VPC source addresses, which the
+# NetworkPolicy patch admits. Restrict who can reach it with loadBalancerSourceRanges.
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudhopper
+  namespace: cloudhopper
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+    service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Cluster
+  loadBalancerSourceRanges:
+    - 203.0.113.0/24

@@ -1,0 +1,31 @@
+# Default deny for everything in the namespace, then one narrow allow for the game port.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: cloudhopper
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+# Static nginx needs no egress at all (not even DNS). Ingress is allowed only from pods that
+# carry the client label; the eks overlay adds the VPC CIDR for load balancer traffic.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cloudhopper-allow-http
+  namespace: cloudhopper
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: cloudhopper
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              cloudhopper.dev/client: "true"
+      ports:
+        - port: 8080
+          protocol: TCP

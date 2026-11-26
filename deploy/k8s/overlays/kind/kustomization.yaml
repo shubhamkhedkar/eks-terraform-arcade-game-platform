@@ -1,0 +1,17 @@
+# Local rehearsal on kind: image built on the box and loaded with `kind load`, never pulled.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: cloudhopper
+    newName: cloudhopper
+    newTag: local
+patches:
+  - target:
+      kind: Deployment
+      name: cloudhopper
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never

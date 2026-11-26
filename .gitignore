@@ -1,0 +1,18 @@
+# Node
+node_modules/
+game/dist/
+game/coverage/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.tfvars
+!*.tfvars.example
+backend.hcl
+.terraform.tfstate.lock.info
+
+# Local env
+.env

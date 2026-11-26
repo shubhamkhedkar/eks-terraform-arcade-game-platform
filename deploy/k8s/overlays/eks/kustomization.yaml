@@ -1,0 +1,23 @@
+# Production overlay for the Terraform-built EKS cluster.
+# Before applying: pin the image you pushed to the ECR repo (terraform output ecr_repository_url),
+# set loadBalancerSourceRanges, and keep the NetworkPolicy ipBlock equal to var.vpc_cidr.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: cloudhopper
+    newName: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/cloudhopper/game
+    newTag: 1.0.0
+patches:
+  - path: service-nlb.yaml
+  - path: hpa.yaml
+  - target:
+      kind: NetworkPolicy
+      name: cloudhopper-allow-http
+    patch: |-
+      - op: add
+        path: /spec/ingress/0/from/-
+        value:
+          ipBlock:
+            cidr: 10.42.0.0/16

@@ -1,0 +1,29 @@
+{
+  "name": "cloudhopper",
+  "version": "1.0.0",
+  "description": "Cloudhopper: an original canvas platformer packaged for Kubernetes",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "lint": "eslint . && htmlhint public",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "htmlhint": "^1.9.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "glob": "^14.0.6"
+  }
+}

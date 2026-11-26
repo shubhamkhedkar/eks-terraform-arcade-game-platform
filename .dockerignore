@@ -1,0 +1,11 @@
+**
+!game/package.json
+!game/package-lock.json
+!game/eslint.config.js
+!game/vitest.config.js
+!game/.htmlhintrc
+!game/public/**
+!game/src/**
+!game/test/**
+!game/scripts/**
+!docker/nginx/**

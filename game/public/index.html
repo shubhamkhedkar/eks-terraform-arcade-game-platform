@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cloudhopper - an original browser platformer served from Kubernetes.">
+    <title>Cloudhopper</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hud" aria-live="polite">
+        <h1>Cloudhopper</h1>
+        <dl>
+          <div><dt>Score</dt><dd id="hud-score">000000</dd></div>
+          <div><dt>Best</dt><dd id="hud-best">000000</dd></div>
+          <div><dt>Lives</dt><dd id="hud-lives">3</dd></div>
+          <div><dt>Packets</dt><dd id="hud-packets">0/0</dd></div>
+          <div><dt>Stage</dt><dd id="hud-stage">1/3</dd></div>
+        </dl>
+      </header>
+      <div class="stage-wrap">
+        <canvas id="stage" width="960" height="480" aria-label="Cloudhopper game area"></canvas>
+        <p id="hud-message" class="message">Loading...</p>
+      </div>
+      <nav class="touch" aria-label="Touch controls">
+        <button type="button" data-action="left" aria-label="Move left">&#9664;</button>
+        <button type="button" data-action="right" aria-label="Move right">&#9654;</button>
+        <button type="button" data-action="start">Start</button>
+        <button type="button" data-action="pause">Pause</button>
+        <button type="button" data-action="jump" aria-label="Jump">Jump</button>
+      </nav>
+      <footer>
+        <p>Arrows / WASD to move, Space to jump, P to pause, R to restart. Collect data packets, stomp bugs, reach the deploy beacon.</p>
+        <p id="build-info">build local</p>
+      </footer>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

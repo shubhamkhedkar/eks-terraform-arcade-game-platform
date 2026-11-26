@@ -1,0 +1,13 @@
+title = "cloudhopper gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Dependency and tool caches"
+paths = [
+  '''node_modules/''',
+  '''\.terraform/''',
+  '''game/dist/''',
+  '''game/coverage/''',
+]

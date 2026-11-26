@@ -1,0 +1,4 @@
+# Accepted findings are skipped inline next to the resource with a written reason
+# (#checkov:skip in Terraform, checkov.io/skipN annotations in Kubernetes).
+compact: true
+quiet: true

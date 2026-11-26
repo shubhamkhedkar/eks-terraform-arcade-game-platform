@@ -1,0 +1,9 @@
+# One replica per AZ at minimum in production.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: cloudhopper
+  namespace: cloudhopper
+spec:
+  minReplicas: 3
+  maxReplicas: 10

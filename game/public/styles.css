@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --bg: #050b18;
+  --panel: #0f1f3a;
+  --accent: #06d6a0;
+  --text: #e8f1ff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+}
+
+.shell { width: min(960px, 100vw); padding: 12px; }
+
+.hud { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.hud h1 { margin: 0; font-size: 1.6rem; color: var(--accent); letter-spacing: 0.06em; }
+.hud dl { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; }
+.hud dt { font-size: 0.7rem; text-transform: uppercase; opacity: 0.7; }
+.hud dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.stage-wrap { position: relative; margin-top: 8px; }
+canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--panel); image-rendering: pixelated; }
+.message { position: absolute; inset: auto 0 12px; margin: 0; text-align: center; font-weight: 600; text-shadow: 0 2px 4px #000; }
+.message:empty { display: none; }
+
+.touch { display: none; gap: 8px; justify-content: center; margin-top: 8px; }
+.touch button { min-width: 64px; min-height: 48px; border: 0; border-radius: 8px; background: var(--panel); color: var(--text); font-size: 1rem; touch-action: none; }
+@media (pointer: coarse) { .touch { display: flex; } }
+
+footer { margin-top: 8px; font-size: 0.85rem; opacity: 0.75; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+footer p { margin: 0; }

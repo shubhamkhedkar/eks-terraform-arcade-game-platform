@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars (git-ignored) and adjust before planning.
+region             = "ap-south-1"
+name               = "cloudhopper"
+environment        = "prod"
+kubernetes_version = "1.37"
+availability_zones = ["ap-south-1a", "ap-south-1b", "ap-south-1c"]
+
+# Cost saver for a short-lived demo cluster: one NAT gateway and spot nodes.
+single_nat_gateway = true
+node_capacity_type = "SPOT"
+node_scaling       = { min = 2, desired = 2, max = 4 }
+
+# Reach the API from your own machine only (find it with: curl -s https://checkip.amazonaws.com).
+endpoint_public_access = true
+public_access_cidrs    = ["203.0.113.10/32"]
+
+# Your SSO/IAM role that should administer the cluster.
+admin_principal_arns = ["arn:aws:iam::123456789012:role/replace-with-your-admin-role"]
